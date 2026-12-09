@@ -1,0 +1,10 @@
+{
+  "deployment": {
+    "name": "leads",
+    "stack": "node20",
+    "type": "advancedio"
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

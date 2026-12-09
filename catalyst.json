@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "targets": ["leads"],
+    "ignore": [],
+    "source": "functions"
+  },
+  "client": {
+    "source": "client"
+  }
+}
