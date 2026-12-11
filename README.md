@@ -47,3 +47,6 @@ Pages were generated from one template so header/footer stay consistent. Edit th
 - `client/js/scene3d.js`: loads the office, 3D contour rings on inner page headers, card tilt, and scroll parallax.
 - `client/js/vendor/`: Three.js r170 served locally (MIT licence), so the site needs no CDN.
 - Falls back to a normal stacked layout without WebGL; respects "reduce motion". Optional: add `client/images/office.jpg` as the no-WebGL backdrop.
+
+### 3D assets and credits
+The home office uses CC0 textures, an HDRI and furniture models from Poly Haven (polyhaven.com), stored in `client/assets/3d/`. Three.js r170 (MIT) and its loaders are vendored in `client/js/vendor/`. No CDN is needed.
