@@ -28,19 +28,27 @@
 </header>
 <main id="main">
 
-<section class="hero">
-<div class="photo" data-label="Hero photo: images/hero.jpg" style="background-image:url(images/hero.jpg)"></div>
-<div class="hero-body"><div class="wrap">
-<p class="eyebrow rv" style="color:var(--silver)">Ancilient Technologies</p>
-<h1 class="rv" style="margin-top:24px">Building the systems that give people <span class="serif">their time back.</span></h1>
-<p class="lead rv">A technology group creating focused businesses in healthcare, campus commerce and aerial logistics.</p>
-<div class="actions rv"><a class="btn btn-light" href="portfolio.html">Our businesses</a><a class="btn btn-line" href="about.html">About the group</a></div>
-</div></div>
-<div class="hero-strip glass-dark"><div class="wrap">
-<a href="qhopp.html"><small>Healthcare</small><strong>Qhopp <span class="arrow">→</span></strong></a>
-<a href="brunchy.html"><small>Campus commerce</small><strong>Brunchy <span class="arrow">→</span></strong></a>
-<a href="hoverx.html"><small>Aerial logistics</small><strong>HoverX <span class="arrow">→</span></strong></a>
-</div></div>
+<section class="office" data-scene="office" aria-label="A walk through the Ancilient office">
+<div class="office-stage">
+<div class="office-canvas" aria-hidden="true"></div>
+<div class="office-fallback" aria-hidden="true"></div>
+<div class="office-dim" aria-hidden="true"></div>
+<div class="wrap office-copy">
+<div class="chapter chapter-hero" data-range="0,0.12">
+<p class="eyebrow" style="color:var(--silver)">Ancilient Technologies</p>
+<h1 style="margin-top:22px">Building the systems that give people <span class="serif">their time back.</span></h1>
+<p class="lead">A technology group creating focused businesses in healthcare, campus commerce and aerial logistics.</p>
+<div class="actions"><a class="btn btn-light" href="portfolio.html">Our businesses</a><a class="btn btn-line" href="about.html">About the group</a></div>
+<p class="scroll-hint"><span></span>Scroll to walk through the office</p>
+</div>
+<div class="chapter panel" data-range="0.12,0.28"><p class="eyebrow">Welcome</p><h2>One company. Focused businesses.</h2><p>Ancilient gives each business direction, capital and shared technology, so it can go deep on one problem: the time people lose waiting.</p></div>
+<div class="chapter panel" data-range="0.28,0.46"><p class="eyebrow">Healthcare · Hospital pilot</p><h2>Qhopp</h2><p>Hospital visits without the waiting room. WhatsApp booking, QR check-in, a live queue and a call before your turn.</p><a class="tlink" href="qhopp.html">Explore Qhopp <span class="arrow">→</span></a></div>
+<div class="chapter panel" data-range="0.46,0.63"><p class="eyebrow">Campus commerce</p><h2>Brunchy</h2><p>Order food, save time, enjoy your campus life. 750 students said yes in our first campus poll.</p><a class="tlink" href="brunchy.html">Explore Brunchy <span class="arrow">→</span></a></div>
+<div class="chapter panel" data-range="0.63,0.80"><p class="eyebrow">Aerial logistics · UAE</p><h2>HoverX</h2><p>Delivering today, empowering tomorrow. Autonomous drone delivery with people supervising every mission.</p><a class="tlink" href="hoverx.html">Explore HoverX <span class="arrow">→</span></a></div>
+<div class="chapter panel right" data-range="0.80,1.01"><p class="eyebrow">Our mission</p><h2>Giving people their time back.</h2><p>Three businesses, one promise. Come and build it with us.</p><div class="actions" style="margin-top:22px"><a class="btn btn-light" href="careers.html">Careers</a><a class="btn btn-line" href="contact.html">Contact us</a></div></div>
+</div>
+<div class="office-progress" aria-hidden="true"><i></i></div>
+</div>
 </section>
 
 <section class="section"><div class="wrap split">
@@ -57,21 +65,21 @@
 <div class="wrap" style="position:relative">
 <div class="section-head rv"><h2>Our businesses</h2><p>Independent teams, each focused on one market, sharing the group's technology and standards.</p></div>
 <div class="grid grid-3">
-<a class="card glass rv" href="qhopp.html">
+<a class="card glass tilt rv" href="qhopp.html">
 <div class="brand"><span class="word">Qhopp</span></div>
 <p class="eyebrow">Healthcare · Hospital pilot</p>
 <h3>Hospital visits without the waiting room.</h3>
 <p>WhatsApp booking, QR check-in, a live queue on the patient's phone and a voice call before their turn, with a dashboard for hospital staff.</p>
 <span class="tlink">Explore Qhopp <span class="arrow">→</span></span>
 </a>
-<a class="card glass rv" data-delay="100" href="brunchy.html">
+<a class="card glass tilt rv" data-delay="100" href="brunchy.html">
 <div class="brand"><img src="assets/logos/brunchy-light.png" alt="Brunchy" style="height:58px" width="800" height="172"></div>
 <p class="eyebrow">Campus commerce · Launching on campus</p>
 <h3>Order food, save time, enjoy your campus life.</h3>
 <p>Students order from campus outlets between classes and skip the canteen queue. Vendors receive orders they can plan for.</p>
 <span class="tlink">Explore Brunchy <span class="arrow">→</span></span>
 </a>
-<a class="card glass rv" data-delay="200" href="hoverx.html">
+<a class="card glass tilt rv" data-delay="200" href="hoverx.html">
 <div class="brand"><img src="assets/logos/hoverx-light.png" alt="HoverX" width="800" height="548"></div>
 <p class="eyebrow">Aerial logistics · In development, UAE</p>
 <h3>Delivering today, empowering tomorrow.</h3>
@@ -124,6 +132,8 @@
 <div class="foot-bottom"><span>© <span data-year>2026</span> Ancilient Technologies. Registered office: [Address]</span><span><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></span></div>
 </div>
 </footer>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script type="module" src="js/scene3d.js"></script>
 <script src="js/site.js" defer></script>
 </body>
 </html>

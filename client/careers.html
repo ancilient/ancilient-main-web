@@ -29,6 +29,7 @@
 <main id="main">
 <section class="page-hero">
 <svg class="contour" aria-hidden="true" viewBox="0 0 900 900" style="top:-260px;right:-260px;width:900px;height:900px"><g fill="none" stroke="#8C8A82" stroke-width="1"><ellipse cx="450" cy="450" rx="420" ry="300" transform="rotate(-18 450 450)"/><ellipse cx="455" cy="445" rx="360" ry="256" transform="rotate(-13 450 450)"/><ellipse cx="460" cy="440" rx="300" ry="212" transform="rotate(-8 450 450)"/><ellipse cx="466" cy="437" rx="240" ry="168" transform="rotate(-3 450 450)"/><ellipse cx="472" cy="434" rx="180" ry="124" transform="rotate(2 450 450)"/><ellipse cx="477" cy="432" rx="120" ry="82" transform="rotate(7 450 450)"/><ellipse cx="480" cy="430" rx="64" ry="42" transform="rotate(11 450 450)"/></g></svg>
+<div class="hero-rings" data-scene="rings" aria-hidden="true"></div>
 <div class="wrap" style="position:relative">
 <p class="eyebrow rv">Careers</p>
 <h1 class="rv">Work on problems people <span class="serif">feel every day.</span></h1>
@@ -38,9 +39,9 @@
 <section class="section"><div class="wrap">
 <div class="section-head rv"><h2>Why Ancilient</h2></div>
 <div class="grid grid-3">
-<div class="card glass rv"><p class="eyebrow">Impact</p><h3>Your work shows up in someone's day.</h3><p>Shorter waits for patients, longer breaks for students, faster deliveries for businesses.</p></div>
-<div class="card glass rv" data-delay="100"><p class="eyebrow">Range</p><h3>Three sectors, one group.</h3><p>Healthcare, campus commerce and aerial logistics, with room to grow across them.</p></div>
-<div class="card glass rv" data-delay="200"><p class="eyebrow">Ownership</p><h3>Small teams, real responsibility.</h3><p>Early-stage businesses where your decisions matter from the first week.</p></div>
+<div class="card glass tilt rv"><p class="eyebrow">Impact</p><h3>Your work shows up in someone's day.</h3><p>Shorter waits for patients, longer breaks for students, faster deliveries for businesses.</p></div>
+<div class="card glass tilt rv" data-delay="100"><p class="eyebrow">Range</p><h3>Three sectors, one group.</h3><p>Healthcare, campus commerce and aerial logistics, with room to grow across them.</p></div>
+<div class="card glass tilt rv" data-delay="200"><p class="eyebrow">Ownership</p><h3>Small teams, real responsibility.</h3><p>Early-stage businesses where your decisions matter from the first week.</p></div>
 </div></div></section>
 <section class="section alt" id="roles"><div class="wrap split">
 <div class="side"><div class="sticky"><p class="eyebrow" style="margin-bottom:18px">Open roles</p><h2 style="font-size:clamp(36px,4vw,52px)">Teams we hire for.</h2></div></div>
@@ -54,10 +55,10 @@
 <section class="section"><div class="wrap">
 <div class="section-head rv"><h2>How we hire</h2></div>
 <div class="grid grid-4">
-<div class="card glass rv"><small class="muted">Step 1</small><h3>Apply</h3><p>Send your CV or portfolio.</p></div>
-<div class="card glass rv" data-delay="80"><small class="muted">Step 2</small><h3>Conversation</h3><p>A first call about you and the role.</p></div>
-<div class="card glass rv" data-delay="160"><small class="muted">Step 3</small><h3>Work sample</h3><p>A practical task close to the real job.</p></div>
-<div class="card glass rv" data-delay="240"><small class="muted">Step 4</small><h3>Meet the team</h3><p>Meet the people you would work with.</p></div>
+<div class="card glass tilt rv"><small class="muted">Step 1</small><h3>Apply</h3><p>Send your CV or portfolio.</p></div>
+<div class="card glass tilt rv" data-delay="80"><small class="muted">Step 2</small><h3>Conversation</h3><p>A first call about you and the role.</p></div>
+<div class="card glass tilt rv" data-delay="160"><small class="muted">Step 3</small><h3>Work sample</h3><p>A practical task close to the real job.</p></div>
+<div class="card glass tilt rv" data-delay="240"><small class="muted">Step 4</small><h3>Meet the team</h3><p>Meet the people you would work with.</p></div>
 </div></div></section>
 </main>
 <footer class="site-footer">
@@ -73,6 +74,8 @@
 <div class="foot-bottom"><span>© <span data-year>2026</span> Ancilient Technologies. Registered office: [Address]</span><span><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></span></div>
 </div>
 </footer>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script type="module" src="js/scene3d.js"></script>
 <script src="js/site.js" defer></script>
 </body>
 </html>

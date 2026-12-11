@@ -223,3 +223,50 @@ table.plain th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;colo
 .monogram::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(217,203,176,.25)}
 .monogram span{position:relative;font-family:var(--serif);font-style:italic;font-size:clamp(64px,7vw,104px);color:var(--champagne);letter-spacing:-.02em}
 .person:hover .monogram{transform:translateY(-6px);border-color:rgba(217,203,176,.45)}
+
+/* ===== 3D layer ===== */
+/* scroll-driven office (home) */
+.office{position:relative;height:640vh;background:var(--ink)}
+.office-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.office-canvas{position:absolute;inset:0}
+.office-canvas canvas{width:100%!important;height:100%!important;display:block}
+.office-fallback{position:absolute;inset:0;display:none;background:#15171A url("../images/office.jpg") center/cover}
+.office-copy{position:relative;height:100%;pointer-events:none}
+.chapter{position:absolute;left:var(--pad);right:var(--pad);bottom:12vh;max-width:560px;opacity:0;transition:none;will-change:opacity,transform}
+.chapter-hero{max-width:900px;bottom:auto;top:16vh;opacity:1}
+.chapter-hero h1{font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
+.chapter-hero .lead{margin-top:24px;color:#D6D8DA}
+.chapter-hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chapter.panel{padding:30px 32px;border-radius:18px;background:rgba(15,17,16,.62);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--line)}
+.chapter.panel h2{font-size:clamp(34px,3.6vw,52px);margin-top:12px}
+.chapter.panel p:not(.eyebrow){margin-top:12px;color:var(--text-2)}
+.chapter.panel .tlink{display:inline-block;margin-top:18px}
+.scroll-hint{margin-top:56px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.scroll-hint span{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+.scroll-hint span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--muted);animation:hint 1.8s var(--ease) infinite}
+@keyframes hint{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.office-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.08)}
+.office-progress i{display:block;height:100%;background:var(--champagne);transform-origin:left;transform:scaleX(0)}
+/* no WebGL: stack the chapters as a normal section */
+.office.no-3d{height:auto}
+.office.no-3d .office-stage{position:relative;height:auto;padding:110px 0 80px}
+.office.no-3d .office-fallback{display:block;opacity:.35}
+.office.no-3d .office-copy{display:grid;gap:20px}
+.office.no-3d .chapter{position:relative;left:auto;right:auto;bottom:auto;top:auto;opacity:1!important;transform:none!important;pointer-events:auto}
+.office.no-3d .office-progress,.office.no-3d .scroll-hint{display:none}
+/* page-hero 3D rings replace the flat contour */
+.hero-rings{position:absolute;top:-180px;right:-220px;width:980px;height:980px;pointer-events:none}
+.hero-rings canvas{width:100%!important;height:100%!important}
+.hero-rings.is-3d ~ .contour,.page-hero:has(.hero-rings.is-3d) .contour{display:none}
+/* tilt cards get a soft moving highlight */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease),border-color .5s}
+.tilt:hover{transition:transform .08s linear,border-color .5s}
+@media (max-width:760px){
+  .office{height:560vh}
+  .chapter{bottom:6vh}
+  .chapter-hero{top:12vh}
+  .chapter.panel{padding:22px}
+  .hero-rings{width:640px;height:640px;top:-120px;right:-260px;opacity:.7}
+}
+.office-dim{position:absolute;inset:0;background:rgba(15,17,16,.62);pointer-events:none}.office.no-3d .office-dim{display:none}
+.chapter.right{left:auto;right:var(--pad)}@media (max-width:760px){.chapter.right{left:var(--pad)}}

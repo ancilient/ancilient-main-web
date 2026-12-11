@@ -40,3 +40,10 @@ Check the current Catalyst docs for the Node stack name in `functions/leads/cata
 
 ## Editing
 Pages were generated from one template so header/footer stay consistent. Edit the HTML files directly, or keep using the generator (`tools/build.py client`) and re-run it.
+
+## 3D layer
+- `client/js/office3d.js`: the home page's scroll-driven 3D office (Three.js, built from primitives and canvas textures, no model files).
+  Camera shots are in the `SHOTS` array (scroll progress → camera position → look-at). Text chapters use `data-range="start,end"` in `index.html`.
+- `client/js/scene3d.js`: loads the office, 3D contour rings on inner page headers, card tilt, and scroll parallax.
+- `client/js/vendor/`: Three.js r170 served locally (MIT licence), so the site needs no CDN.
+- Falls back to a normal stacked layout without WebGL; respects "reduce motion". Optional: add `client/images/office.jpg` as the no-WebGL backdrop.

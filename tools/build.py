@@ -56,6 +56,8 @@ def page(fname, title, desc, body, current=None):
 <div class="foot-bottom"><span>© <span data-year>2026</span> Ancilient Technologies. Registered office: [Address]</span><span><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></span></div>
 </div>
 </footer>
+<script type="importmap">{{"imports":{{"three":"./js/vendor/three.module.min.js"}}}}</script>
+<script type="module" src="js/scene3d.js"></script>
 <script src="js/site.js" defer></script>
 </body>
 </html>
@@ -64,6 +66,7 @@ def page(fname, title, desc, body, current=None):
 def hero_page(eyebrow, h1, lead, extra=''):
     return f'''<section class="page-hero">
 {contour("top:-260px;right:-260px;width:900px;height:900px")}
+<div class="hero-rings" data-scene="rings" aria-hidden="true"></div>
 <div class="wrap" style="position:relative">
 <p class="eyebrow rv">{eyebrow}</p>
 <h1 class="rv">{h1}</h1>
@@ -126,19 +129,27 @@ pages = {}
 # ---------- HOME ----------
 pages['index.html'] = ('Ancilient Technologies | Giving people their time back',
  'Ancilient Technologies is a technology group building focused businesses in healthcare, campus commerce and aerial logistics.', f'''
-<section class="hero">
-<div class="photo" data-label="Hero photo: images/hero.jpg" style="background-image:url(images/hero.jpg)"></div>
-<div class="hero-body"><div class="wrap">
-<p class="eyebrow rv" style="color:var(--silver)">Ancilient Technologies</p>
-<h1 class="rv" style="margin-top:24px">Building the systems that give people <span class="serif">their time back.</span></h1>
-<p class="lead rv">A technology group creating focused businesses in healthcare, campus commerce and aerial logistics.</p>
-<div class="actions rv"><a class="btn btn-light" href="portfolio.html">Our businesses</a><a class="btn btn-line" href="about.html">About the group</a></div>
-</div></div>
-<div class="hero-strip glass-dark"><div class="wrap">
-<a href="qhopp.html"><small>Healthcare</small><strong>Qhopp <span class="arrow">→</span></strong></a>
-<a href="brunchy.html"><small>Campus commerce</small><strong>Brunchy <span class="arrow">→</span></strong></a>
-<a href="hoverx.html"><small>Aerial logistics</small><strong>HoverX <span class="arrow">→</span></strong></a>
-</div></div>
+<section class="office" data-scene="office" aria-label="A walk through the Ancilient office">
+<div class="office-stage">
+<div class="office-canvas" aria-hidden="true"></div>
+<div class="office-fallback" aria-hidden="true"></div>
+<div class="office-dim" aria-hidden="true"></div>
+<div class="wrap office-copy">
+<div class="chapter chapter-hero" data-range="0,0.12">
+<p class="eyebrow" style="color:var(--silver)">Ancilient Technologies</p>
+<h1 style="margin-top:22px">Building the systems that give people <span class="serif">their time back.</span></h1>
+<p class="lead">A technology group creating focused businesses in healthcare, campus commerce and aerial logistics.</p>
+<div class="actions"><a class="btn btn-light" href="portfolio.html">Our businesses</a><a class="btn btn-line" href="about.html">About the group</a></div>
+<p class="scroll-hint"><span></span>Scroll to walk through the office</p>
+</div>
+<div class="chapter panel" data-range="0.12,0.28"><p class="eyebrow">Welcome</p><h2>One company. Focused businesses.</h2><p>Ancilient gives each business direction, capital and shared technology, so it can go deep on one problem: the time people lose waiting.</p></div>
+<div class="chapter panel" data-range="0.28,0.46"><p class="eyebrow">Healthcare · Hospital pilot</p><h2>Qhopp</h2><p>Hospital visits without the waiting room. WhatsApp booking, QR check-in, a live queue and a call before your turn.</p><a class="tlink" href="qhopp.html">Explore Qhopp <span class="arrow">→</span></a></div>
+<div class="chapter panel" data-range="0.46,0.63"><p class="eyebrow">Campus commerce</p><h2>Brunchy</h2><p>Order food, save time, enjoy your campus life. 750 students said yes in our first campus poll.</p><a class="tlink" href="brunchy.html">Explore Brunchy <span class="arrow">→</span></a></div>
+<div class="chapter panel" data-range="0.63,0.80"><p class="eyebrow">Aerial logistics · UAE</p><h2>HoverX</h2><p>Delivering today, empowering tomorrow. Autonomous drone delivery with people supervising every mission.</p><a class="tlink" href="hoverx.html">Explore HoverX <span class="arrow">→</span></a></div>
+<div class="chapter panel right" data-range="0.80,1.01"><p class="eyebrow">Our mission</p><h2>Giving people their time back.</h2><p>Three businesses, one promise. Come and build it with us.</p><div class="actions" style="margin-top:22px"><a class="btn btn-light" href="careers.html">Careers</a><a class="btn btn-line" href="contact.html">Contact us</a></div></div>
+</div>
+<div class="office-progress" aria-hidden="true"><i></i></div>
+</div>
 </section>
 
 <section class="section"><div class="wrap split">
@@ -241,6 +252,7 @@ def venture(fname, name, title, desc, logo_html, eyebrow, h1, lead, visual, step
     pages[fname] = (title, desc, f'''
 <section class="page-hero">
 {contour("top:-260px;right:-260px;width:900px;height:900px")}
+<div class="hero-rings" data-scene="rings" aria-hidden="true"></div>
 <div class="wrap split" style="position:relative;align-items:center">
 <div style="flex:1.3 1 520px;min-width:0">
 <p class="eyebrow rv"><a href="portfolio.html">Portfolio</a> · {eyebrow}</p>
@@ -402,6 +414,7 @@ pages['news-brunchy-student-poll.html'] = ('750 students said yes: early support
  'In an Instagram poll, 750 Sathyabama students voted yes to Brunchy, the campus food ordering app from Ancilient Technologies.', f'''
 <section class="page-hero">
 {contour("top:-260px;right:-260px;width:900px;height:900px")}
+<div class="hero-rings" data-scene="rings" aria-hidden="true"></div>
 <div class="wrap" style="position:relative">
 <p class="eyebrow rv"><a href="newsroom.html">Newsroom</a> · Brunchy</p>
 <h1 class="rv" style="font-size:clamp(40px,5.4vw,76px)">750 students said yes: <span class="serif">strong early support for Brunchy.</span></h1>
@@ -487,5 +500,6 @@ pages['privacy.html'] = ('Privacy & terms | Ancilient Technologies', 'Privacy no
 
 for fname, (title, desc, body) in pages.items():
     cur = 'portfolio.html' if fname in ('qhopp.html', 'brunchy.html', 'hoverx.html') else ('newsroom.html' if fname.startswith('news-') else fname)
+    body = body.replace('class="card glass', 'class="card glass tilt')
     (OUT / fname).write_text(page(fname, title, desc, body, cur), encoding='utf-8')
 print('built', len(pages), 'pages')
